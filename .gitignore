@@ -37,3 +37,7 @@ supabase/.temp/
 
 # Client reports (shared separately)
 *.pdf
+
+# local notes
+CLAUDE.md
+docs/superpowers/
