@@ -2,6 +2,7 @@ import type { CartItem } from '../../context/CartContext';
 import { useCurrency } from '../../hooks/useCurrency';
 import { useLanguage } from '../../hooks/useLanguage';
 import { printTypes } from '../../config/printOptions';
+import { mediaUrl } from '../../lib/utils';
 
 interface OrderSummaryProps {
   items: CartItem[];
@@ -67,7 +68,7 @@ export default function OrderSummary({ items, subtotal, shippingCost = 0 }: Orde
               >
                 {item.imageUrl && (
                   <img
-                    src={item.imageUrl}
+                    src={mediaUrl(item.imageUrl)}
                     alt={item.productTitle}
                     style={{
                       width: '100%',

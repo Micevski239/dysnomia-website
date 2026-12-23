@@ -1,8 +1,9 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
+import { mediaUrl } from '../lib/utils';
 
 export const FALLBACK_IMAGE = 'https://images.unsplash.com/photo-1541961017774-22349e4a1262?w=400&h=533&fit=crop';
 
-/** Thumbnail URL (…/product-images/thumbnails/x.webp) → original (…/product-images/x.webp). */
+/** Thumbnail URL (/media/thumbnails/x.webp) → original (/media/x.webp). */
 export function thumbnailToOriginal(url: string): string {
   return url.replace('/thumbnails/', '/');
 }
@@ -13,7 +14,7 @@ export function thumbnailToOriginal(url: string): string {
  * most once per src, so a broken fallback can't cause an error/reload loop.
  */
 export function useImageFallback(src: string | null | undefined) {
-  const initial = src || FALLBACK_IMAGE;
+  const initial = useMemo(() => mediaUrl(src) || FALLBACK_IMAGE, [src]);
   // stage 0 = given src, 1 = original (thumbnail stripped), 2 = placeholder
   const [state, setState] = useState<{ for: string; stage: 0 | 1 | 2 }>({ for: initial, stage: 0 });
   const stage = state.for === initial ? state.stage : 0;

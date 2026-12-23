@@ -47,14 +47,20 @@ export function cn(...classes: (string | boolean | undefined | null)[]): string 
   return classes.filter(Boolean).join(' ');
 }
 
+const STORAGE_URL = /^https:\/\/[a-z0-9]+\.supabase\.co\/storage\/v1\/object\/public\/product-images\//;
+
 /**
- * Convert a Supabase storage URL to its thumbnail variant.
- * e.g. .../product-images/abc.webp → .../product-images/thumbnails/abc.webp
+ * Storage URL → same-origin /media/… path, which api/media.js serves from Supabase
+ * and Vercel caches, so repeat views do not use up the Supabase egress quota.
+ * For display only: keep saving the original URL in the database.
+ */
+export function mediaUrl(url: string | null | undefined): string {
+  return url ? url.replace(STORAGE_URL, '/media/') : '';
+}
+
+/**
+ * Display URL of the 400px thumbnail, e.g. …/product-images/abc.webp → /media/thumbnails/abc.webp
  */
 export function getThumbnailUrl(url: string | null | undefined): string {
-  if (!url) return '';
-  const marker = '/product-images/';
-  const idx = url.lastIndexOf(marker);
-  if (idx === -1) return url;
-  return url.slice(0, idx + marker.length) + 'thumbnails/' + url.slice(idx + marker.length);
+  return mediaUrl(url).replace(/^\/media\/(?!thumbnails\/)/, '/media/thumbnails/');
 }

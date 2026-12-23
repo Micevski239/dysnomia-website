@@ -4,6 +4,7 @@ import { useProductSearch } from '../../hooks/useProductSearch';
 import { useCurrency } from '../../hooks/useCurrency';
 import { useLanguage } from '../../hooks/useLanguage';
 import { localize } from '../../lib/localize';
+import { getThumbnailUrl, mediaUrl } from '../../lib/utils';
 
 interface SearchModalProps {
   isOpen: boolean;
@@ -251,7 +252,10 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
                     >
                       {product.image_url && (
                         <img
-                          src={product.image_url}
+                          src={getThumbnailUrl(product.image_url)}
+                          onError={(e) => {
+                            if (e.currentTarget.src.includes('/thumbnails/')) e.currentTarget.src = mediaUrl(product.image_url);
+                          }}
                           alt={localize(product.title, (product as any).title_mk, language)}
                           loading="lazy"
                           decoding="async"

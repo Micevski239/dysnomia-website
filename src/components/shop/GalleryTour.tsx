@@ -4,6 +4,7 @@ import { useCollections } from '../../hooks/useCollections';
 import { useLanguage } from '../../hooks/useLanguage';
 import { useBreakpoint } from '../../hooks/useBreakpoint';
 import { localize } from '../../lib/localize';
+import { mediaUrl } from '../../lib/utils';
 
 const FALLBACK_IMAGE = 'https://images.unsplash.com/photo-1541961017774-22349e4a1262?w=800&h=1000&fit=crop';
 
@@ -79,7 +80,7 @@ export default function GalleryTour() {
                 onMouseLeave={() => setHoveredId(null)}
               >
                 <img
-                  src={collection.image}
+                  src={mediaUrl(collection.image)}
                   alt={collection.title}
                   style={{
                     position: 'absolute',

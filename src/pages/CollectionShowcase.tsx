@@ -9,7 +9,7 @@ import { useBreakpoint } from '../hooks/useBreakpoint';
 import { useLanguage } from '../hooks/useLanguage';
 import { useSlugRedirect } from '../hooks/useSlugRedirect';
 import { localize } from '../lib/localize';
-import { getThumbnailUrl } from '../lib/utils';
+import { getThumbnailUrl, mediaUrl } from '../lib/utils';
 import DysnomiaLoader from '../components/shop/DysnomiaLoader';
 import SEO, { BreadcrumbStructuredData } from '../components/SEO';
 
@@ -215,7 +215,7 @@ export default function CollectionShowcase() {
             }}
           >
             <img
-              src={heroImage}
+              src={mediaUrl(heroImage)}
               alt={localize(collection?.title, collection?.title_mk, language) || 'Collection cover'}
               decoding="async"
               onLoad={() => setHeroLoaded(true)}

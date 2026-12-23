@@ -3,6 +3,7 @@ import type { CartItem as CartItemType } from '../../context/CartContext';
 import { useCurrency } from '../../hooks/useCurrency';
 import { useLanguage } from '../../hooks/useLanguage';
 import { printTypes } from '../../config/printOptions';
+import { mediaUrl } from '../../lib/utils';
 
 interface CartItemProps {
   item: CartItemType;
@@ -39,7 +40,7 @@ export default function CartItem({ item, onIncrement, onDecrement, onRemove }: C
         >
           {item.imageUrl ? (
             <img
-              src={item.imageUrl}
+              src={mediaUrl(item.imageUrl)}
               alt={item.productTitle}
               style={{
                 width: '100%',

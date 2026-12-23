@@ -3,6 +3,7 @@ import { useLanguage } from '../hooks/useLanguage';
 import { useCurrency } from '../hooks/useCurrency';
 import { useOrderDetail } from '../hooks/useOrders';
 import { printTypes } from '../config/printOptions';
+import { mediaUrl } from '../lib/utils';
 
 export default function OrderConfirmation() {
   const { orderId } = useParams<{ orderId: string }>();
@@ -232,7 +233,7 @@ export default function OrderConfirmation() {
                   >
                     {item.imageUrl && (
                       <img
-                        src={item.imageUrl}
+                        src={mediaUrl(item.imageUrl)}
                         alt={item.productTitle}
                         style={{
                           width: '100%',

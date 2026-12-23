@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useState } from 'react';
 import type { PostgrestError } from '@supabase/supabase-js';
 import { supabase, PUBLIC_FUNCTION_HEADERS } from '../lib/supabase';
-import { validateImageFile } from '../lib/fileValidation';
 import { storageGet, storageSet } from '../lib/storage';
 import type { Collection, CollectionFormData } from '../types';
+import { uploadImage } from '../lib/uploadImage';
 
 async function fetchCachedCollections(): Promise<Collection[] | null> {
   try {
@@ -140,36 +140,6 @@ export function useCollectionById(id: string | undefined) {
 export function useCollectionMutations() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-
-  const COLLECTION_BUCKET = 'product-images';
-
-  const uploadImage = async (file: File): Promise<string | null> => {
-    // Validate file before upload
-    const validation = validateImageFile(file);
-    if (!validation.valid) {
-      throw new Error(validation.error);
-    }
-
-    const fileExt = file.name.split('.').pop()?.toLowerCase();
-    const fileName = `${crypto.randomUUID()}.${fileExt}`;
-    const filePath = fileName;
-
-    const { error } = await supabase.storage
-      .from(COLLECTION_BUCKET)
-      .upload(filePath, file, {
-        contentType: file.type,
-      });
-
-    if (error) {
-      throw error;
-    }
-
-    const { data } = supabase.storage
-      .from(COLLECTION_BUCKET)
-      .getPublicUrl(filePath);
-
-    return data.publicUrl;
-  };
 
   const handleSchemaFallback = async <T>(
     action: () => Promise<{ data: T | null; error: PostgrestError | null }>,

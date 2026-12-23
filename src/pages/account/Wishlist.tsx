@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useAuthContext } from '../../context/AuthContext';
 import { useLanguage } from '../../hooks/useLanguage';
 import { useWishlist } from '../../hooks/useWishlist';
+import { mediaUrl } from '../../lib/utils';
 
 export default function AccountWishlist() {
   const { user, loading: authLoading } = useAuthContext();
@@ -167,7 +168,7 @@ export default function AccountWishlist() {
                   >
                     {item.imageUrl ? (
                       <img
-                        src={item.imageUrl}
+                        src={mediaUrl(item.imageUrl)}
                         alt={item.productTitle}
                         style={{
                           width: '100%',

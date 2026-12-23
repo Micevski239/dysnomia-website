@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import { supabase } from '../lib/supabase';
-import { validateImageFile } from '../lib/fileValidation';
 import type { Exhibition } from '../types';
+import { uploadImage as uploadToStorage } from '../lib/uploadImage';
 
 export type ExhibitionInput = Omit<Exhibition, 'id' | 'created_at' | 'updated_at'>;
 
@@ -62,19 +62,7 @@ export function useExhibition(slug: string) {
 export function useExhibitionMutations() {
   const { exhibitions, loading, error, refetch } = useExhibitions(false);
 
-  const uploadImage = async (file: File): Promise<string> => {
-    const validation = validateImageFile(file);
-    if (!validation.valid) throw new Error(validation.error);
-
-    const fileExt = file.name.split('.').pop()?.toLowerCase();
-    const fileName = `art-scena/${crypto.randomUUID()}.${fileExt}`;
-    const { error: uploadError } = await supabase.storage
-      .from('product-images')
-      .upload(fileName, file, { contentType: file.type });
-    if (uploadError) throw uploadError;
-
-    return supabase.storage.from('product-images').getPublicUrl(fileName).data.publicUrl;
-  };
+  const uploadImage = (file: File) => uploadToStorage(file, 'art-scena', 1600);
 
   const addExhibition = async (input: ExhibitionInput) => {
     const { error } = await supabase.from('exhibitions').insert(input);

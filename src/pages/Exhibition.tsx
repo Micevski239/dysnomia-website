@@ -17,6 +17,7 @@ import {
   todayInSkopje,
 } from '../config/artScene';
 import type { Exhibition as ExhibitionRow } from '../types';
+import { mediaUrl } from '../lib/utils';
 
 /** Split on blank lines; tolerates Windows line endings and whitespace-only lines. */
 function paragraphs(text: string): string[] {
@@ -54,7 +55,7 @@ function RelatedCard({ ex, language }: { ex: ExhibitionRow; language: string }) 
     <Link to={`${ART_SCENE_PATH}/${ex.slug}`} style={{ display: 'flex', flexDirection: 'column', gap: '10px', textDecoration: 'none', color: '#0A0A0A' }}>
       <div style={{ aspectRatio: '4 / 3', borderRadius: '22px', overflow: 'hidden', backgroundColor: '#f6f3ed' }}>
         {ex.cover_image && (
-          <img src={ex.cover_image} alt={title} loading="lazy" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+          <img src={mediaUrl(ex.cover_image)} alt={title} loading="lazy" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
         )}
       </div>
       <span style={{ fontSize: '12px', fontWeight: 600, letterSpacing: '2px', textTransform: 'uppercase', color: '#666666' }}>
@@ -237,7 +238,7 @@ export default function Exhibition() {
           <figure style={{ margin: 0 }}>
             <div style={{ borderRadius: isMobile ? '24px' : '36px', overflow: 'hidden', backgroundColor: '#f6f3ed' }}>
               <img
-                src={exhibition.cover_image}
+                src={mediaUrl(exhibition.cover_image)}
                 alt={alt}
                 style={{ display: 'block', width: '100%', maxHeight: '640px', objectFit: 'cover' }}
               />

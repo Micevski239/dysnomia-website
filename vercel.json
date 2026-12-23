@@ -16,6 +16,10 @@
   ],
   "rewrites": [
     {
+      "source": "/media/:path*",
+      "destination": "/api/media?path=:path*"
+    },
+    {
       "source": "/artwork/:slug",
       "has": [
         {

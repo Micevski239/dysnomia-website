@@ -8,6 +8,7 @@ import { localize } from '../lib/localize';
 import SEO, { ArticleStructuredData, BreadcrumbStructuredData } from '../components/SEO';
 import { NewsletterInline } from '../components/shop';
 import type { BlogImage } from '../types';
+import { mediaUrl } from '../lib/utils';
 
 function estimateReadTime(content: string | null): number {
   if (!content) return 1;
@@ -50,7 +51,7 @@ function BlogFigure({ image, language }: { image: BlogImage; language: string })
   return (
     <figure style={{ display: 'flow-root', margin: '8px 0 28px' }}>
       <img
-        src={image.url}
+        src={mediaUrl(image.url)}
         alt={caption || ''}
         loading="lazy"
         decoding="async"
@@ -210,7 +211,7 @@ export default function BlogPostPage() {
             {post.cover_image ? (
               <div style={{ aspectRatio: '3/4', overflow: 'hidden' }}>
                 <img
-                  src={post.cover_image}
+                  src={mediaUrl(post.cover_image)}
                   alt={title}
                   style={{
                     width: '100%',

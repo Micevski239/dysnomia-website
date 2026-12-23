@@ -1,4 +1,5 @@
 import { useCallback, useState } from 'react';
+import { mediaUrl } from '../../lib/utils';
 
 // Artwork shown inside a (portrait) frame of a room photo.
 // Portrait / near-square artworks fill the frame. Horizontal artworks are shown
@@ -35,7 +36,7 @@ export default function FramedArtwork({ src, alt, loading }: FramedArtworkProps)
     >
       <img
         ref={measure}
-        src={src}
+        src={mediaUrl(src)}
         alt={alt}
         loading={loading}
         decoding="async"

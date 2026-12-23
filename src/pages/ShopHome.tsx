@@ -5,7 +5,7 @@ import { useProducts } from '../hooks/useProducts';
 import { useLanguage } from '../hooks/useLanguage';
 import { useProductCollectionMap } from '../hooks/useProductCollectionMap';
 import { localize } from '../lib/localize';
-import { getThumbnailUrl } from '../lib/utils';
+import { getThumbnailUrl, mediaUrl } from '../lib/utils';
 import type { Product } from '../types';
 
 const FALLBACK_IMAGE = 'https://images.unsplash.com/photo-1541961017774-22349e4a1262?w=400&h=533&fit=crop';
@@ -17,7 +17,7 @@ const mapProductToCard = (product: Product, collectionName?: string, isKids = fa
   brand: collectionName || 'dysnomia',
   price: Number(product.price) || 0,
   image: getThumbnailUrl(product.image_url) || FALLBACK_IMAGE,
-  hoverImage: product.image_url || FALLBACK_IMAGE,
+  hoverImage: mediaUrl(product.image_url) || FALLBACK_IMAGE,
   badge: product.status === 'sold' ? 'limited' : undefined,
   sizes: ['50x70 cm', '70x100 cm', '100x150 cm'],
   isKidsRoom: isKids,

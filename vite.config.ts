@@ -5,6 +5,16 @@ import tailwindcss from '@tailwindcss/vite'
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), tailwindcss()],
+  // Same /media proxy as vercel.json, for local development
+  server: {
+    proxy: {
+      '/media': {
+        target: 'https://smwoaijqdvddujsmkcsv.supabase.co',
+        changeOrigin: true,
+        rewrite: (path) => path.replace(/^\/media/, '/storage/v1/object/public/product-images'),
+      },
+    },
+  },
   build: {
     sourcemap: false,
     minify: 'esbuild',

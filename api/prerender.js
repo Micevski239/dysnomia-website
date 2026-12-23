@@ -14,6 +14,13 @@ export const PRICE_RANGE_MKD = { low: 749, high: 7039, count: 15 };
 
 class UpstreamError extends Error {}
 
+/** Serve storage images through our cached /media path (same rule as mediaUrl in src/lib/utils.ts). */
+export function mediaUrl(url) {
+  return url
+    ? url.replace(/^https:\/\/[a-z0-9]+\.supabase\.co\/storage\/v1\/object\/public\/product-images\//, `${SITE_URL}/media/`)
+    : url;
+}
+
 function escapeHtml(value) {
   return String(value ?? '')
     .replaceAll('&', '&amp;')
@@ -85,7 +92,7 @@ async function buildMeta(type, slug, lang) {
       `select=title,title_mk,description,description_mk,slug,status,image_url,image_url_canvas,image_url_framed&slug=eq.${encodeURIComponent(slug)}&status=in.(published,sold)`
     );
     if (!product) return null;
-    const images = [product.image_url, product.image_url_canvas, product.image_url_framed].filter(Boolean);
+    const images = [product.image_url, product.image_url_canvas, product.image_url_framed].filter(Boolean).map(mediaUrl);
     const name = pick(product.title, product.title_mk, lang);
     const description =
       pick(product.description, product.description_mk, lang) ||
@@ -130,7 +137,7 @@ async function buildMeta(type, slug, lang) {
       description: truncate(
         pick(collection.description, collection.description_mk, lang) || `Explore the ${colTitle} collection at ${SITE_NAME}.`
       ),
-      image: collection.cover_image || collection.cover_image_url || `${SITE_URL}/og-image.jpg`,
+      image: mediaUrl(collection.cover_image || collection.cover_image_url) || `${SITE_URL}/og-image.jpg`,
       url: `${SITE_URL}/collections/${collection.slug}`,
       ogType: 'website',
     };
@@ -149,7 +156,7 @@ async function buildMeta(type, slug, lang) {
     return {
       title: `${postTitle} | ${SITE_NAME}`,
       description,
-      image: post.cover_image || `${SITE_URL}/og-image.jpg`,
+      image: mediaUrl(post.cover_image) || `${SITE_URL}/og-image.jpg`,
       url: `${SITE_URL}/blog/${post.slug}`,
       ogType: 'article',
       jsonLd: {
@@ -157,7 +164,7 @@ async function buildMeta(type, slug, lang) {
         '@type': 'BlogPosting',
         headline: postTitle,
         description,
-        ...(post.cover_image && { image: [post.cover_image] }),
+        ...(post.cover_image && { image: [mediaUrl(post.cover_image)] }),
         author: { '@type': 'Person', name: post.author },
         publisher: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL },
         ...(post.published_at && { datePublished: post.published_at }),
@@ -189,7 +196,7 @@ async function buildMeta(type, slug, lang) {
     return {
       title: `${seoTitle} | ${SITE_NAME}`,
       description,
-      image: ex.cover_image || `${SITE_URL}/og-image.jpg`,
+      image: mediaUrl(ex.cover_image) || `${SITE_URL}/og-image.jpg`,
       url,
       ogType: 'article',
       jsonLd: {
@@ -197,7 +204,7 @@ async function buildMeta(type, slug, lang) {
         '@type': 'ExhibitionEvent',
         name: `${artist} – ${title}`,
         description,
-        ...(ex.cover_image && { image: [ex.cover_image] }),
+        ...(ex.cover_image && { image: [mediaUrl(ex.cover_image)] }),
         startDate: ex.start_date,
         ...(ex.end_date && { endDate: ex.end_date }),
         eventStatus: 'https://schema.org/EventScheduled',

@@ -7,7 +7,7 @@ import { useCurrency } from '../hooks/useCurrency';
 import ProductCard from '../components/shop/ProductCard';
 import type { ProductCardProps } from '../components/shop/ProductCard';
 import { localize } from '../lib/localize';
-import { getThumbnailUrl } from '../lib/utils';
+import { getThumbnailUrl, mediaUrl } from '../lib/utils';
 import type { Product } from '../types';
 import { getPrice } from '../config/printOptions';
 import { useProductCollectionMap } from '../hooks/useProductCollectionMap';
@@ -165,7 +165,7 @@ export default function TopSellers() {
               }}
             >
               <img
-                src={spotlight.image_url || FALLBACK_IMAGE}
+                src={mediaUrl(spotlight.image_url) || FALLBACK_IMAGE}
                 alt={localize(spotlight.title, spotlight.title_mk, language)}
                 style={{
                   width: '100%',

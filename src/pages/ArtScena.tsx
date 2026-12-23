@@ -14,7 +14,7 @@ import {
   todayInSkopje,
   type ExhibitionStatus,
 } from '../config/artScene';
-import { getThumbnailUrl } from '../lib/utils';
+import { getThumbnailUrl, mediaUrl } from '../lib/utils';
 import type { Exhibition, ExhibitionCity } from '../types';
 
 type StatusFilter = 'all' | ExhibitionStatus;
@@ -88,10 +88,10 @@ function ExhibitionCard({
       >
         {exhibition.cover_image ? (
           <img
-            src={getThumbnailUrl(exhibition.cover_image) || exhibition.cover_image}
+            src={getThumbnailUrl(exhibition.cover_image)}
             onError={(e) => {
-              if (exhibition.cover_image && e.currentTarget.src !== exhibition.cover_image) {
-                e.currentTarget.src = exhibition.cover_image;
+              if (exhibition.cover_image && e.currentTarget.src.includes('/thumbnails/')) {
+                e.currentTarget.src = mediaUrl(exhibition.cover_image);
               }
             }}
             alt={alt}

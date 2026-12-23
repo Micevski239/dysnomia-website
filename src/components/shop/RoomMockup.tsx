@@ -1,6 +1,7 @@
 import { memo } from 'react';
 import { useLanguage } from '../../hooks/useLanguage';
 import FramedArtwork from './FramedArtwork';
+import { mediaUrl } from '../../lib/utils';
 
 // Room templates for the product detail page
 export const ROOM_TEMPLATES = [
@@ -165,7 +166,7 @@ export function RoomMockupView({ artworkUrl, artworkTitle, roomId }: RoomMockupV
         }}
       >
         <img
-          src={artworkUrl}
+          src={mediaUrl(artworkUrl)}
           alt={`${artworkTitle} in ${room.name}`}
           style={{
             width: '100%',
@@ -263,7 +264,7 @@ export function RoomThumbnail({ room, artworkUrl, isSelected, onClick }: RoomThu
         }}
       >
         <img
-          src={artworkUrl}
+          src={mediaUrl(artworkUrl)}
           alt={`Preview in ${room.name}`}
           style={{
             width: '100%',

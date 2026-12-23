@@ -6,6 +6,7 @@ import { useLanguage } from '../hooks/useLanguage';
 import { localize } from '../lib/localize';
 import { NewsletterInline } from '../components/shop';
 import type { BlogPost } from '../types';
+import { mediaUrl } from '../lib/utils';
 
 function estimateReadTime(content: string | null): number {
   if (!content) return 1;
@@ -51,7 +52,7 @@ function BlogCard({ post, language, t }: { post: BlogPost; language: string; t: 
       >
         {post.cover_image ? (
           <img
-            src={post.cover_image}
+            src={mediaUrl(post.cover_image)}
             alt={title}
             loading="lazy"
             decoding="async"
@@ -219,7 +220,7 @@ export default function Blog() {
             >
               {spotlight.cover_image ? (
                 <img
-                  src={spotlight.cover_image}
+                  src={mediaUrl(spotlight.cover_image)}
                   alt={spotlightTitle}
                   style={{
                     width: '100%',

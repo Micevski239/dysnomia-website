@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { useLanguage } from '../hooks/useLanguage';
 import { priceMatrix } from '../config/printOptions';
+import { mediaUrl } from '../lib/utils';
 
 export const SITE_URL = 'https://dysnomiagallery.com';
 const SITE_NAME = 'Dysnomia Art Gallery';
@@ -8,6 +9,12 @@ const DEFAULT_TITLE = 'Dysnomia Art Gallery — Canvas Prints & Framed Wall Art'
 const DEFAULT_DESCRIPTION =
   'Discover unique canvas prints, rolled canvas and framed wall art at Dysnomia Art Gallery. Sizes from 50×70 to 100×150 cm with fast delivery across Macedonia.';
 const DEFAULT_IMAGE = `${SITE_URL}/og-image.jpg`;
+
+/** Absolute image URL for crawlers, served through our own /media cache. */
+function absoluteImage(image: string): string {
+  const url = mediaUrl(image);
+  return url.startsWith('/') ? `${SITE_URL}${url}` : url;
+}
 
 interface SEOProps {
   title?: string;
@@ -67,7 +74,7 @@ export default function SEO({
   const enUrl = `${SITE_URL}${canonicalPath}`;
   const mkUrl = `${enUrl}${enUrl.includes('?') ? '&' : '?'}lang=mk`;
   const canonicalUrl = language === 'mk' ? mkUrl : enUrl;
-  const imageUrl = image.startsWith('http') ? image : `${SITE_URL}${image}`;
+  const imageUrl = absoluteImage(image);
 
   useEffect(() => {
     document.title = fullTitle;
@@ -155,7 +162,7 @@ export function ProductStructuredData({
     '@type': 'Product',
     name,
     description,
-    image: Array.isArray(image) ? image : [image],
+    image: (Array.isArray(image) ? image : [image]).map(absoluteImage),
     brand: { '@type': 'Brand', name: 'Dysnomia' },
     offers: {
       '@type': 'AggregateOffer',
@@ -222,7 +229,7 @@ export function ExhibitionStructuredData({
     '@type': 'ExhibitionEvent',
     name,
     description,
-    ...(image && { image: [image] }),
+    ...(image && { image: [absoluteImage(image)] }),
     startDate,
     ...(endDate && { endDate }),
     eventStatus: 'https://schema.org/EventScheduled',
@@ -294,7 +301,7 @@ export function ArticleStructuredData({
     '@type': 'BlogPosting',
     headline,
     description,
-    ...(image && { image: [image] }),
+    ...(image && { image: [absoluteImage(image)] }),
     author: { '@type': 'Person', name: author },
     publisher: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL },
     ...(datePublished && { datePublished }),

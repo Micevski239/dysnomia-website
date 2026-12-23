@@ -4,6 +4,7 @@ import { useCollections } from '../hooks/useCollections';
 import { useBreakpoint } from '../hooks/useBreakpoint';
 import { useLanguage } from '../hooks/useLanguage';
 import { localize } from '../lib/localize';
+import { mediaUrl } from '../lib/utils';
 
 const placeholderImage = 'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=800&h=1000&fit=crop';
 
@@ -85,7 +86,7 @@ export default function CollectionsPage() {
               onMouseLeave={() => setHoveredId(null)}
             >
               <img
-                src={coverImage}
+                src={mediaUrl(coverImage)}
                 alt={localize(collection.title, collection.title_mk, language)}
                 loading="lazy"
                 decoding="async"

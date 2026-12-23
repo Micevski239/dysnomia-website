@@ -22,6 +22,7 @@ import { type Product } from '../types';
 import { supabase } from '../lib/supabase';
 import { isKidsCollection as isKidsCollectionCheck } from '../lib/kidsCollection';
 import FramedArtwork from '../components/shop/FramedArtwork';
+import { getThumbnailUrl, mediaUrl } from '../lib/utils';
 
 // Adjust these per frame color to position the artwork on each livingroom photo
 const FRAME_DIMENSIONS: Record<string, { top: string; left: string; width: string; height: string }> = {
@@ -404,7 +405,7 @@ export default function ProductDetail() {
                   {(selectedPrintType === 'canvas' || selectedPrintType === 'roll') && (
                     <div onClick={imageLoading ? undefined : handleImageClick} style={{ cursor: imageLoading ? 'default' : 'zoom-in', position: 'relative' }}>
                       <img
-                        src={currentImage}
+                        src={mediaUrl(currentImage)}
                         alt={product.title}
                         style={{ width: '100%', aspectRatio: '3/4', objectFit: 'cover', display: 'block' }}
                         onLoad={onImageLoaded}
@@ -441,7 +442,7 @@ export default function ProductDetail() {
                           overflow: 'hidden',
                         }}
                       >
-                        <FramedArtwork src={currentImage} alt={`${product.title} - framed`} />
+                        <FramedArtwork src={mediaUrl(currentImage)} alt={`${product.title} - framed`} />
                       </div>
                       {/* Loading overlay */}
                       {imageLoading && (
@@ -532,7 +533,7 @@ export default function ProductDetail() {
                         {/* Canvas / Roll thumbnail */}
                         {(view === 'canvas' || view === 'roll') && (
                           <img
-                            src={currentImage}
+                            src={mediaUrl(currentImage)}
                             alt={product.title}
                             style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
                           />
@@ -561,7 +562,7 @@ export default function ProductDetail() {
                                   }}
                                 >
                                   <img
-                                    src={currentImage}
+                                    src={mediaUrl(currentImage)}
                                     alt={`${product.title} - framed`}
                                     style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
                                   />
@@ -922,7 +923,7 @@ export default function ProductDetail() {
                   title={localize(p.title, p.title_mk, language)}
                   slug={p.slug}
                   price={p.price}
-                  image={p.image_url_canvas || p.image_url || ''}
+                  image={getThumbnailUrl(p.image_url_canvas || p.image_url)}
                   isKidsRoom={isKidsCollection}
                 />
               ))}

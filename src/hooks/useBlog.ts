@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import { supabase } from '../lib/supabase';
-import { validateImageFile } from '../lib/fileValidation';
 import type { BlogPost } from '../types';
+import { uploadImage as uploadToStorage } from '../lib/uploadImage';
 
 export function useBlogPosts(publishedOnly = true) {
   const [posts, setPosts] = useState<BlogPost[]>([]);
@@ -83,27 +83,7 @@ export function useBlogPost(slug: string) {
 export function useBlogMutations() {
   const { posts, loading: fetching, refetch } = useBlogPosts(false);
 
-  const uploadImage = async (file: File): Promise<string | null> => {
-    const validation = validateImageFile(file);
-    if (!validation.valid) {
-      throw new Error(validation.error);
-    }
-
-    const fileExt = file.name.split('.').pop()?.toLowerCase();
-    const fileName = `blog/${crypto.randomUUID()}.${fileExt}`;
-
-    const { error: uploadError } = await supabase.storage
-      .from('product-images')
-      .upload(fileName, file, { contentType: file.type });
-
-    if (uploadError) throw uploadError;
-
-    const { data } = supabase.storage
-      .from('product-images')
-      .getPublicUrl(fileName);
-
-    return data.publicUrl;
-  };
+  const uploadImage = (file: File) => uploadToStorage(file, 'blog', 1600);
 
   const addPost = async (post: Omit<BlogPost, 'id' | 'created_at' | 'updated_at'>, coverFile?: File | null) => {
     let coverImage = post.cover_image;

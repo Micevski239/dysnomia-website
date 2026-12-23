@@ -6,7 +6,7 @@ import { useBreakpoint } from '../hooks/useBreakpoint';
 import { useLanguage } from '../hooks/useLanguage';
 import { useCurrency } from '../hooks/useCurrency';
 import { localize } from '../lib/localize';
-import { getThumbnailUrl } from '../lib/utils';
+import { getThumbnailUrl, mediaUrl } from '../lib/utils';
 import ProductCard from '../components/shop/ProductCard';
 import type { ProductCardProps } from '../components/shop/ProductCard';
 import type { Product } from '../types';
@@ -172,7 +172,7 @@ export default function NewArrivals() {
               }}
             >
               <img
-                src={spotlight.image_url || FALLBACK_IMAGE}
+                src={mediaUrl(spotlight.image_url) || FALLBACK_IMAGE}
                 alt={localize(spotlight.title, spotlight.title_mk, language)}
                 loading="lazy"
                 decoding="async"

@@ -1,4 +1,5 @@
 import { useEffect, useCallback, useState } from 'react';
+import { mediaUrl } from '../../lib/utils';
 
 interface LightboxImage {
   url: string;
@@ -221,7 +222,7 @@ export default function ImageLightbox({
         }}
       >
         <img
-          src={currentImage.url}
+          src={mediaUrl(currentImage.url)}
           alt={currentImage.alt}
           onClick={handleImageClick}
           style={{
@@ -310,7 +311,7 @@ export default function ImageLightbox({
               }}
             >
               <img
-                src={img.url}
+                src={mediaUrl(img.url)}
                 alt={img.alt}
                 style={{
                   width: '100%',
